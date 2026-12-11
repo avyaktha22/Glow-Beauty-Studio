@@ -1,0 +1,1 @@
+Place a clear, front-facing face photo here if you want to keep sample inputs in this folder. The app also lets you upload a photo directly in the browser.
