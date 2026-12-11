@@ -1,62 +1,140 @@
-# YouCam-style Makeup Editor — Day 1 MVP
+# Glow Beauty Studio – Virtual Makeup Editor
 
-This is a local Python web app built with Streamlit, OpenCV, MediaPipe Face Mesh and NumPy.
-The first feature is lipstick application with selectable shades, finishes and intensity.
+Glow Beauty Studio is a Python-based virtual makeup application that allows users to apply different makeup effects to their face using a webcam or an uploaded photograph.
 
-## Recommended setup
-- Windows 10/11
-- Python 3.11 (64-bit)
-- VS Code
+The application uses **Tkinter** for its desktop user interface, **OpenCV** for image processing, and **MediaPipe Face Mesh** for facial landmark detection.
 
-## 1. Create and activate a virtual environment
+## Features
 
-Open a terminal in this project folder:
+- **Webcam Makeup:** Apply makeup effects to a live webcam feed.
+- **Photo Makeup:** Upload a photograph and apply makeup effects.
+- **Foundation:** Apply foundation with adjustable intensity.
+- **Concealer:** Apply concealer to selected facial areas.
+- **Contour and Highlight:** Enhance facial features.
+- **Eyeshadow:** Apply eyeshadow shades around the eyelids.
+- **Eyeliner:** Add eyeliner effects.
+- **Eyelashes:** Apply different eyelash styles.
+- **Eyebrows:** Enhance eyebrow appearance.
+- **Blush:** Apply blush to the cheeks.
+- **Lipstick:** Apply different lipstick shades.
+- **Before and After Preview:** Compare the original and edited appearance.
+- **Save Edited Images:** Save your makeup results.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Tkinter | Desktop graphical user interface |
+| OpenCV | Image and webcam processing |
+| MediaPipe Face Mesh | Facial landmark detection |
+| NumPy | Image and numerical operations |
+| Pillow (PIL) | Image display and handling |
+
+## Project Structure
+
+```text
+Glow-Beauty-Studio/
+│
+├── main.py
+├── face_detection.py
+├── makeup.py
+├── makeup_utils.py
+│
+├── face_test.py
+├── makeup_test.py
+├── webcam_test.py
+│
+├── input_images/
+├── output_images/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\activate
+git clone https://github.com/avyaktha22/Glow-Beauty-Studio.git
+cd Glow-Beauty-Studio
+```
+
+### 2. Create a virtual environment
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Upgrade pip
+
+```powershell
 python -m pip install --upgrade pip
 ```
 
-## 2. Install packages
+### 5. Install dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-No separate face-landmark model download is required for this version: the legacy
-MediaPipe Face Mesh API ships its model assets in the installed package.
+## Run the Application
 
-## 3. Run the app
+Run the following command from the project directory:
 
 ```powershell
-streamlit run app.py
+python main.py
 ```
 
-A browser tab should open. If it does not, open the local URL printed in the terminal
-(usually http://localhost:8501).
+The Glow Beauty Studio desktop application will open.
 
-## 4. Use it
-1. Upload a clear, front-facing JPG/PNG/WEBP face photo.
-2. Select a lipstick shade.
-3. Choose Sheer / Matte / Gloss / Satin.
-4. Adjust intensity.
-5. Download the PNG result.
+## How to Use
 
-## Troubleshooting
+1. Launch the application.
+2. Open the Makeup Studio.
+3. Choose webcam mode or upload a photograph.
+4. Select the makeup effects you want to apply.
+5. Adjust the makeup shades and intensity using the available controls.
+6. Preview the edited result.
+7. Save the final image.
 
-### `No matching distribution found for mediapipe`
-Use 64-bit Python 3.11, then recreate the environment and install requirements.
-Check with `python --version` and `python -c "import struct; print(struct.calcsize('P')*8)"`.
+## How It Works
 
-### `No face detected`
-Use a well-lit, front-facing photo. The mouth should not be covered, cropped, or blurred.
+1. The user selects a photograph or starts the webcam.
+2. MediaPipe Face Mesh detects facial landmarks.
+3. OpenCV processes the image using the detected facial regions.
+4. Makeup effects are applied using facial masks, colour blending and image-processing techniques.
+5. The processed image is displayed in the application.
+6. The user can save the edited result.
 
-### App command not found
-Make sure `.venv` is activated, then run:
-`python -m streamlit run app.py`
+## Requirements
 
-## Scope
-This is a one-day prototype, not a production-grade YouCam clone. It implements lipstick only.
-The next features can be added one at a time: blush, eyeshadow, eyeliner, eyebrow tint,
-then webcam mode and UI polish.
+- Windows 10 or Windows 11
+- Python 3.12 (64-bit recommended)
+- Webcam (for live makeup mode)
+
+Install the required packages using:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Future Enhancements
+
+- Virtual dress try-on for Western and Traditional outfits.
+- Jewellery recommendations based on outfit colour and style.
+- AI-powered outfit and makeup suggestions.
+- More realistic makeup blending.
+- Additional makeup styles and customization options.
+
+## Author
+
+Developed as a Python-based Virtual Makeup Editor project.
